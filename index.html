@@ -23,12 +23,13 @@
     padding: 2rem 1.5rem;
     text-align: center;
   }
-  main { max-width: 34rem; }
+  main { max-width: 36rem; }
+  p { text-wrap: balance; }
   img { width: min(19rem, 70vw); height: auto; display: block; margin: 0 auto 1.5rem; }
   h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .about { font-size: 1.05rem; line-height: 1.6; color: var(--soft); }
   .by { margin-top: .75rem; font-size: .95rem; color: var(--soft); letter-spacing: .02em; }
-  .soon { margin: 2.25rem 0 1rem; font-size: 1.6rem; letter-spacing: .08em; }
+  .soon { margin: 2.25rem 0 1rem; font-size: clamp(2.1rem, 7vw, 3rem); font-weight: 700; letter-spacing: .04em; line-height: 1.15; color: #ffffff; }
   .follow { font-size: 1rem; color: var(--soft); }
   a { color: var(--ink); text-underline-offset: .2em; }
   a:hover, a:focus-visible { color: #ffffff; text-decoration-thickness: 2px; }
@@ -38,10 +39,10 @@
 <main>
   <h1>Mythematical</h1>
   <img src="assets/mythematical-logo.png" alt="The Mythematical wordmark, #mythematical, inside a hand-drawn circle" width="720" height="720">
-  <p class="about">A comparative mythology platform exploring global mythic traditions through structured analysis of narrative motifs, symbolic frameworks, and thematic continuities.</p>
-  <p class="by">Created by Anupriy Kanti</p>
-  <p class="soon">Coming soon.</p>
-  <p class="follow">For now, follow us on <a href="https://www.instagram.com/mythematical/" rel="noopener">Instagram</a>:</p>
+  <p class="about">A comparative mythology platform exploring global mythic&nbsp;traditions through structured analysis of narrative&nbsp;motifs, symbolic&nbsp;frameworks, and thematic&nbsp;continuities.</p>
+  <p class="by">Created by Anupriy&nbsp;Kanti</p>
+  <p class="soon">Coming&nbsp;soon.</p>
+  <p class="follow">For now, follow us on&nbsp;<a href="https://www.instagram.com/mythematical/" rel="noopener">Instagram</a>:</p>
 </main>
 </body>
 </html>
