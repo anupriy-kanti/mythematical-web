@@ -131,6 +131,9 @@ dt{font:500 var(--small)/1.4 var(--label);color:var(--red);margin-bottom:.3rem;p
 
 .seen .hero{--T:9s}
 
+.bio p+.run,.bio .run+p{margin-top:.8em}.run p{display:inline}
+@media(min-width:1181px){.run p{display:block}.run .cont{break-before:column;margin-top:0}.who .bio .hi+p{margin-top:0}}
+
 
 .in,.labs .in{z-index:2}.hero .write-wm,.hero p{position:relative;z-index:2}
 .hero{--wm:min(760px,76vw,80svh)}.hero .write-wm{width:var(--wm);margin-bottom:calc(var(--wm)*.105 + 2rem)}.hero .pc{max-width:min(27em,calc(var(--wm)*.86))}
