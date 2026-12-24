@@ -126,5 +126,7 @@ dt{font:500 var(--small)/1.4 var(--label);color:var(--red);margin-bottom:.3rem;p
 .in,.labs .in{z-index:2}.hero .write-wm,.hero p{position:relative;z-index:2}
 .hero{--wm:min(760px,76vw,80svh)}.hero .write-wm{width:var(--wm);margin-bottom:calc(var(--wm)*.105 + 2rem)}.hero .pc{max-width:min(27em,calc(var(--wm)*.86))}
 
+.hero .go{width:calc(var(--wm)*.975);display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.hero .go .btn{text-align:center;padding:1.25rem .5rem}
+
 @media(min-width:901px){.th .cats button,.th .acc>button{border-color:#0000}}
 @media(max-width:900px){.hero{--wm:76vw}.hero .write-wm{margin-bottom:calc(var(--wm)*.105 + 1.5rem)}.hero .pc{max-width:calc(var(--wm)*.84)}}
