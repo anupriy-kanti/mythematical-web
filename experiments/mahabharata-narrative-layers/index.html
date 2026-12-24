@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Four Narrative Layers of the Mahābhārata · Mythematical</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://mythematical.com/experiments/mahabharata-narrative-layers/">
+<meta property="og:site_name" content="Mythematical"><meta property="og:url" content="https://mythematical.com/experiments/mahabharata-narrative-layers/"><meta property="og:image" content="https://mythematical.com/assets/m4nl-cover.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1a1410"><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<style>html,body{background:#1a1410}@media(max-width:600px){nav[aria-label="Section navigation"] a>span+span{display:none}p[style*="46cqw"]{font-size:11.5px!important;line-height:1.3!important}}</style>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="description" content="Nobody in the Mahābhārat tells you the story of the Mahābhārat. A scroll-driven reading of the four nested narrative layers of the BORI Critical Edition, by Anupriy Kanti.">
+<meta property="og:title" content="The Four Narrative Layers of the Mahābhārata">
+<meta property="og:description" content="Four nested frames of transmission — each narrator recounting what a previous narrator said. A structural reading of the Critical Edition.">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&amp;family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&amp;display=swap" rel="stylesheet">
+<style>
+  html { scroll-behavior:smooth; font-size:16px; -webkit-text-size-adjust:100%; }
+  body { margin:0; background:#1a1410; color:#e8dcc8;
+    font-family:'EB Garamond', Georgia, 'Times New Roman', serif; font-size:1.0625rem; line-height:1.7;
+    -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+  *, *::before, *::after { box-sizing:border-box; }
+  a { color:#c9a85c; text-decoration:none; }
+  a:hover { color:#dcbd76; text-decoration:underline; text-underline-offset:3px; }
+  ::selection { background:rgba(201,168,92,.25); color:#e8dcc8; }
+  :focus-visible { outline:2px solid #c9a85c; outline-offset:3px; }
+  button { font:inherit; }
+  @keyframes fadeA { from { opacity:0; transform:translateY(7px); } to { opacity:1; transform:none; } }
+  @keyframes fadeB { from { opacity:0; transform:translateY(7px); } to { opacity:1; transform:none; } }
+  @keyframes cueBob { 0%,100% { opacity:.35; transform:translateY(0); } 50% { opacity:1; transform:translateY(5px); } }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior:auto; }
+    *, *::before, *::after { animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; }
+  }
+</style>
+</helmet>
+
+<div style="background:#1a1410; position:relative">
+
+  <a href="#reference" style="position:absolute; left:-9999px; top:0; z-index:200; background:#2a2218; color:#c9a85c; padding:.75rem 1.25rem; font-family:'Cinzel',Georgia,serif; font-size:.75rem; letter-spacing:.12em; text-transform:uppercase" style-focus="left:1rem; top:1rem">Skip to the reference</a>
+
+  <nav aria-label="Section navigation" style="position:fixed; right:.5rem; top:50%; transform:translateY(-50%); z-index:100; display:flex; flex-direction:column">
+    <sc-for list="{{ navDots }}" as="n" hint-placeholder-count="5">
+      <a href="{{ n.href }}" aria-label="{{ n.aria }}" style="width:44px; height:44px; display:flex; align-items:center; justify-content:center; position:relative">
+        <span style="width:8px; height:8px; border-radius:50%; background:{{ n.bg }}; transform:{{ n.scale }}; transition:background .35s ease, transform .35s ease"></span>
+        <span style="position:absolute; right:calc(100% - 4px); font-family:'Cinzel',Georgia,serif; font-size:.65rem; letter-spacing:.1em; text-transform:uppercase; white-space:nowrap; color:#a1907a; opacity:{{ n.labelOpacity }}; transition:opacity .35s ease; pointer-events:none">{{ n.label }}</span>
+      </a>
+    </sc-for>
+  </nav>
+
+  <p style="position:fixed; left:clamp(.35rem,1.2vw,.65rem); top:50%; z-index:95; transform:translateY(-50%) rotate(180deg); writing-mode:vertical-rl; margin:0; font-family:'Cinzel',Georgia,serif; font-size:.625rem; letter-spacing:.18em; text-transform:uppercase; color:#91805f; white-space:nowrap; pointer-events:none">Anupriy Kanti · Mythematical</p>
+
+  <section ref="{{ stageRef }}" id="stage" aria-label="The four narrative layers, in sequence" style="position:relative; height:{{ stageHeight }}; z-index:1">
+    <div aria-hidden="{{ panelAria1 }}" style="position:fixed; inset:0; background:#1a1410; opacity:{{ panelOp1 }}; visibility:{{ panelVis1 }}; pointer-events:{{ panelEv1 }}; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; padding:2vh max(min(3vw,1.25rem),2.75rem) 1.5vh; overflow:hidden">
+      <div aria-hidden="true" style="position:absolute; top:0; left:0; height:2px; background:#c9a85c; width:{{ stageProgress }}; transition:width .15s linear; z-index:10"></div>
+
+      <div style="position:relative; flex-shrink:0; width:100%; height:min(21vh,172px); min-height:100px; overflow:hidden">
+        <div style="position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; opacity:{{ topAOp }}; transition:opacity .55s ease">
+          <p style="margin:0 0 .5rem; font-family:'Cinzel',Georgia,serif; font-size:.75rem; letter-spacing:.22em; text-transform:uppercase; color:#c9a85c">Presenting a Mythical Framework</p>
+          <h1 style="margin:0 0 .4375rem; font-family:'Cinzel',Georgia,serif; font-size:clamp(1.0625rem,min(3.9vw,4.3vh),2.375rem); font-weight:700; line-height:1.15; letter-spacing:.02em; color:#e8dcc8">The Four Narrative Layers<br><span style="font-weight:400; color:#c9a85c">of the Mahābhārata</span></h1>
+          <p style="margin:0; font-family:'Cinzel',Georgia,serif; font-size:.8125rem; letter-spacing:.16em; text-transform:uppercase; color:#a1907a">By Anupriy Kanti</p>
+        </div>
+
+        <div aria-live="polite" style="position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; opacity:{{ topBOp }}; transition:opacity .55s ease">
+          <p style="margin:0 0 .375rem; font-family:'Cinzel',Georgia,serif; font-size:.8125rem; letter-spacing:.18em; text-transform:uppercase; color:#c9a85c">{{ metaBadge }}</p>
+          <p style="margin:0 0 .25rem; font-family:'Cinzel',Georgia,serif; font-size:clamp(.9375rem,min(2vw,2.6vh),1.3125rem); font-weight:600; letter-spacing:.04em; color:#e8dcc8">{{ metaNarrator }}</p>
+          <p style="margin:0; font-size:clamp(.9375rem,min(1.7vw,2.3vh),1.1875rem); font-style:italic; color:#d5c5a8">{{ metaContext }}</p>
+        </div>
+
+        <div style="position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; opacity:{{ topCOp }}; transition:opacity .55s ease">
+          <p style="margin:0 0 .4375rem; font-family:'Cinzel',Georgia,serif; font-size:.875rem; letter-spacing:.22em; text-transform:uppercase; color:#8fbf7a">About the Framework</p>
+          <h2 style="margin:0 0 .3125rem; font-family:'Cinzel',Georgia,serif; font-size:clamp(1.25rem,min(3.6vw,4.2vh),2.25rem); font-weight:600; line-height:1.2; letter-spacing:.03em; color:#e8dcc8">Overview of The Narrative Layers</h2>
+          <p style="margin:0; font-size:clamp(.9375rem,min(1.7vw,2.3vh),1.1875rem); font-style:italic; color:#d5c5a8">Four frames of transmission, one inside the next</p>
+        </div>
+      </div>
+
+      <div style="flex:1 1 auto; min-height:0; width:100%; display:flex; align-items:center; justify-content:center; margin:.5vh 0">
+      <div style="position:relative; height:100%; width:auto; max-width:min(1130px,94vw); aspect-ratio:1080/794; container-type:size">
+        <svg viewBox="0 0 1080 794" preserveAspectRatio="xMidYMid meet" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:100%; display:block; opacity:{{ svgOpacity }}; transition:opacity .6s ease">
+          <sc-for list="{{ stageRects }}" as="r" hint-placeholder-count="5">
+            <rect x="{{ r.x }}" y="{{ r.y }}" width="{{ r.w }}" height="{{ r.h }}" rx="6" fill="{{ r.fill }}" fill-opacity="{{ r.fillOp }}" stroke="{{ r.stroke }}" stroke-width="{{ r.sw }}" opacity="{{ r.opacity }}" stroke-dasharray="{{ r.dash }}" stroke-dashoffset="{{ r.offset }}" style="transition:stroke-dashoffset 1.2s cubic-bezier(.4,0,.2,1), opacity .7s ease, fill-opacity .7s ease, stroke .6s ease, stroke-width .4s ease"></rect>
+          </sc-for>
+        </svg>
+
+        <div role="button" tabindex="{{ hitTab }}" aria-hidden="{{ hitHidden }}" aria-label="Layer 4 — the Final Author addressing us, the final audience" onClick="{{ c1 }}" onKeyDown="{{ k1 }}" style="position:absolute; inset:0.756% 0.556%; overflow:hidden; border:1px solid #4a7a4a; opacity:{{ imgOp1 }}; pointer-events:{{ hitEvents }}; cursor:pointer; transition:opacity .8s ease" style-focus="outline:2px solid #c9a85c; outline-offset:2px">
+          <img src="images/l4-final-author.jpg" alt="" loading="lazy" style="width:100%; height:100%; object-fit:cover; display:block">
+          <span aria-hidden="true" style="position:absolute; top:0; left:0; padding:.3rem .45rem; font-family:'Cinzel',Georgia,serif; font-size:clamp(9px,1.4cqw,.75rem); font-weight:700; letter-spacing:.12em; color:rgba(255,255,255,.92); text-shadow:0 1px 6px rgba(0,0,0,.95); opacity:{{ badgeOp }}; transition:opacity .5s ease; pointer-events:none">L4</span>
+        </div>
+        <div role="button" tabindex="{{ hitTab }}" aria-hidden="{{ hitHidden }}" aria-label="Layer 3 — Ugrashravās Sauti narrating to Shaunak and the sages" onClick="{{ c2 }}" onKeyDown="{{ k2 }}" style="position:absolute; inset:8.942% 6.574%; overflow:hidden; border:1px solid #3a6b4a; opacity:{{ imgOp2 }}; pointer-events:{{ hitEvents }}; cursor:pointer; transition:opacity .8s ease" style-focus="outline:2px solid #c9a85c; outline-offset:2px">
+          <img src="images/l3-shaunak-sauti.jpg" alt="" loading="lazy" style="width:100%; height:100%; object-fit:cover; display:block">
+          <span aria-hidden="true" style="position:absolute; top:0; left:0; padding:.3rem .45rem; font-family:'Cinzel',Georgia,serif; font-size:clamp(9px,1.4cqw,.75rem); font-weight:700; letter-spacing:.12em; color:rgba(255,255,255,.92); text-shadow:0 1px 6px rgba(0,0,0,.95); opacity:{{ badgeOp }}; transition:opacity .5s ease; pointer-events:none">L3</span>
+        </div>
+        <div role="button" tabindex="{{ hitTab }}" aria-hidden="{{ hitHidden }}" aria-label="Layer 2 — Rishi Vaishampāyan narrating to King Janamejay" onClick="{{ c3 }}" onKeyDown="{{ k3 }}" style="position:absolute; inset:17.128% 12.593%; overflow:hidden; border:1px solid #2a5a3a; opacity:{{ imgOp3 }}; pointer-events:{{ hitEvents }}; cursor:pointer; transition:opacity .8s ease" style-focus="outline:2px solid #c9a85c; outline-offset:2px">
+          <img src="images/l2-janmejay-vaishampayan.jpg" alt="" loading="lazy" style="width:100%; height:100%; object-fit:cover; display:block">
+          <span aria-hidden="true" style="position:absolute; top:0; left:0; padding:.3rem .45rem; font-family:'Cinzel',Georgia,serif; font-size:clamp(9px,1.4cqw,.75rem); font-weight:700; letter-spacing:.12em; color:rgba(255,255,255,.92); text-shadow:0 1px 6px rgba(0,0,0,.95); opacity:{{ badgeOp }}; transition:opacity .5s ease; pointer-events:none">L2</span>
+        </div>
+        <div role="button" tabindex="{{ hitTab }}" aria-hidden="{{ hitHidden }}" aria-label="Layer 1 — Sanjay relaying the war to King Dhritarāshtra" onClick="{{ c4 }}" onKeyDown="{{ k4 }}" style="position:absolute; inset:25.315% 18.611%; overflow:hidden; border:1px solid #1e4a30; opacity:{{ imgOp4 }}; pointer-events:{{ hitEvents }}; cursor:pointer; transition:opacity .8s ease" style-focus="outline:2px solid #c9a85c; outline-offset:2px">
+          <img src="images/l1-dhritrashtr-sanjay.jpg" alt="" loading="lazy" style="width:100%; height:100%; object-fit:cover; display:block">
+          <span aria-hidden="true" style="position:absolute; top:0; left:0; padding:.3rem .45rem; font-family:'Cinzel',Georgia,serif; font-size:clamp(9px,1.4cqw,.75rem); font-weight:700; letter-spacing:.12em; color:rgba(255,255,255,.92); text-shadow:0 1px 6px rgba(0,0,0,.95); opacity:{{ badgeOp }}; transition:opacity .5s ease; pointer-events:none">L1</span>
+        </div>
+        <div role="button" tabindex="{{ hitTab }}" aria-hidden="{{ hitHidden }}" aria-label="The core — the war of the Kuru clan at Kurukshetra" onClick="{{ c5 }}" onKeyDown="{{ k5 }}" style="position:absolute; inset:33.501% 24.630%; overflow:hidden; border:1px solid #c9a85c; opacity:{{ imgOp5 }}; pointer-events:{{ hitEvents }}; cursor:pointer; transition:opacity .8s ease" style-focus="outline:2px solid #c9a85c; outline-offset:2px">
+          <img src="images/core-arjun-krishn.jpg" alt="" loading="lazy" style="width:100%; height:100%; object-fit:cover; display:block">
+          <span aria-hidden="true" style="position:absolute; top:0; left:0; padding:.3rem .45rem; font-family:'Cinzel',Georgia,serif; font-size:clamp(9px,1.4cqw,.75rem); font-weight:700; letter-spacing:.12em; color:rgba(255,255,255,.92); text-shadow:0 1px 6px rgba(0,0,0,.95); opacity:{{ badgeOp }}; transition:opacity .5s ease; pointer-events:none">Core</span>
+        </div>
+
+        <div style="position:absolute; inset:0.756% 0.556%; display:flex; align-items:center; justify-content:center; text-align:center; padding:2.5cqw; opacity:{{ heroOp1 }}; transition:{{ heroTrans1 }}; pointer-events:none">
+          <p style="margin:0; max-width:62cqw; font-size:clamp(15px,3.4cqw,1.375rem); line-height:1.5; color:#e8dcc8; font-style:italic; text-wrap:balance">We all know that Vyās is considered to be the author of the Mahābhārat.</p>
+        </div>
+        <div style="position:absolute; inset:0.756% 0.556%; display:flex; align-items:center; justify-content:center; text-align:center; padding:2.5cqw; opacity:{{ heroOp2 }}; transition:{{ heroTrans2 }}; pointer-events:none">
+          <p style="margin:0; max-width:62cqw; font-size:clamp(15px,3.4cqw,1.375rem); line-height:1.5; color:#e8dcc8; font-style:italic; text-wrap:balance">But is it from him that we are hearing the story being told?</p>
+        </div>
+        <div style="position:absolute; inset:8.942% 6.574%; display:flex; align-items:center; justify-content:center; text-align:center; padding:2.5cqw; opacity:{{ heroOp3 }}; transition:{{ heroTrans3 }}; pointer-events:none">
+          <p style="margin:0; max-width:62cqw; font-size:clamp(15px,3.4cqw,1.375rem); line-height:1.5; color:#e8dcc8; font-style:italic; text-wrap:balance">Contrary to the popular perception, the Epic does not come directly to us from him (or Lord Ganesh*) or any single authorial voice.</p>
+        </div>
+        <div style="position:absolute; inset:17.128% 12.593%; display:flex; align-items:center; justify-content:center; text-align:center; padding:2.5cqw; opacity:{{ heroOp4 }}; transition:{{ heroTrans4 }}; pointer-events:none">
+          <p style="margin:0; max-width:62cqw; font-size:clamp(15px,3.4cqw,1.375rem); line-height:1.5; color:#e8dcc8; font-style:italic; text-wrap:balance">It comes through many authorial voices across multiple frame tales, best understood as a series of narrative layers.</p>
+        </div>
+        <div style="position:absolute; inset:25.315% 18.611%; display:flex; align-items:center; justify-content:center; text-align:center; padding:2.5cqw; opacity:{{ heroOp5 }}; transition:{{ heroTrans5 }}; pointer-events:none">
+          <p style="margin:0; max-width:62cqw; font-size:clamp(15px,3.4cqw,1.375rem); line-height:1.5; color:#e8dcc8; font-style:italic; text-wrap:balance">Each authorial voice in their layer narrates the events to a particular set of audience, recounting all the interactions in the inner layers.</p>
+        </div>
+
+        <a href="#stage" tabindex="{{ ctaTab }}" aria-hidden="{{ ctaHidden }}" onClick="{{ ctaJump }}" onMouseEnter="{{ ctaEnter }}" onMouseLeave="{{ ctaLeave }}" style="position:absolute; inset:33.501% 24.630%; display:flex; align-items:center; justify-content:center; text-align:center; padding:1.5cqw; font-family:'Cinzel',Georgia,serif; font-size:clamp(12px,2cqw,1.0625rem); letter-spacing:.14em; line-height:1.7; text-transform:uppercase; color:#c9a85c; border:1.5px solid #c9a85c; opacity:{{ heroOp6 }}; pointer-events:{{ ctaEvents }}; transition:{{ heroTrans6 }}, background .35s ease, color .35s ease, border-color .35s ease" style-hover="background:#c9a85c; color:#1a1410; border-color:#c9a85c; text-decoration:none">Experience<br>The Layers</a>
+
+        <div aria-hidden="true" style="position:absolute; top:0.756%; left:0.556%; width:98.889%; height:8.186%; display:flex; align-items:center; justify-content:space-between; gap:2cqw; padding:0 1.6cqw; font-size:clamp(9px,2.05cqh,.9375rem); line-height:1.12; color:#e4f0d8; opacity:{{ labelOp }}; transition:opacity .7s ease; pointer-events:none">
+          <span style="font-style:italic">…The Final Author composed…</span>
+          <span style="font-style:italic">…called Mahābhārat</span>
+        </div>
+        <div aria-hidden="true" style="position:absolute; bottom:0.756%; left:0.556%; width:98.889%; height:8.186%; display:flex; align-items:center; justify-content:space-between; gap:2cqw; padding:0 1.6cqw; font-size:clamp(9px,2.05cqh,.9375rem); line-height:1.12; color:#e4f0d8; opacity:{{ labelOp }}; transition:opacity .7s ease; pointer-events:none">
+          <span style="font-family:'Cinzel',Georgia,serif; font-weight:600; font-size:.94em; letter-spacing:.06em">Narrative Level 4</span>
+          <span style="font-style:italic">…referring to Sauti in the third person, addressing the Final Audience</span>
+        </div>
+        <div aria-hidden="true" style="position:absolute; top:50%; left:0.556%; width:6.019%; transform:translateY(-50%); display:flex; align-items:center; justify-content:center; font-family:'Cinzel',Georgia,serif; font-weight:600; font-size:clamp(11px,3cqh,1.25rem); letter-spacing:.04em; color:#e4f0d8; opacity:{{ labelOp }}; transition:opacity .7s ease; pointer-events:none">L4</div>
+
+        <div aria-hidden="true" style="position:absolute; top:8.942%; left:6.574%; width:86.852%; height:8.186%; display:flex; align-items:center; justify-content:space-between; gap:2cqw; padding:0 1.6cqw; font-size:clamp(9px,2.05cqh,.9375rem); line-height:1.12; color:#d8ead0; opacity:{{ labelOp }}; transition:opacity .7s ease; pointer-events:none">
+          <span style="font-style:italic">…Ugrashravā Sauti gave an account (of what)…</span>
+          <span style="font-style:italic">…called Mahābhārat</span>
+        </div>
+        <div aria-hidden="true" style="position:absolute; bottom:8.942%; left:6.574%; width:86.852%; height:8.186%; display:flex; align-items:center; justify-content:space-between; gap:2cqw; padding:0 1.6cqw; font-size:clamp(9px,2.05cqh,.9375rem); line-height:1.12; color:#d8ead0; opacity:{{ labelOp }}; transition:opacity .7s ease; pointer-events:none">
+          <span style="font-family:'Cinzel',Georgia,serif; font-weight:600; font-size:.94em; letter-spacing:.06em">Narrative Level 3</span>
+          <span style="font-style:italic">…narrating the history of Vaisampāyan &amp; Janamejay to Shaunak</span>
+        </div>
+        <div aria-hidden="true" style="position:absolute; top:50%; left:6.574%; width:6.019%; transform:translateY(-50%); display:flex; align-items:center; justify-content:center; font-family:'Cinzel',Georgia,serif; font-weight:600; font-size:clamp(11px,3cqh,1.25rem); letter-spacing:.04em; color:#d8ead0; opacity:{{ labelOp }}; transition:opacity .7s ease; pointer-events:none">L3</div>
+
+        <div aria-hidden="true" style="position:absolute; top:17.128%; left:12.593%; width:74.815%; height:8.186%; display:flex; align-items:center; justify-content:space-between; gap:2cqw; padding:0 1.6cqw; font-size:clamp(9px,2.05cqh,.9375rem); line-height:1.12; color:#cfe3c8; opacity:{{ labelOp }}; transition:opacity .7s ease; pointer-events:none">
+          <span style="font-style:italic">…Rishi Vaishampāyan gave an account (of what)…</span>
+          <span style="font-style:italic">…called Bhārat</span>
+        </div>
+        <div aria-hidden="true" style="position:absolute; bottom:17.128%; left:12.593%; width:74.815%; height:8.186%; display:flex; align-items:center; justify-content:space-between; gap:2cqw; padding:0 1.6cqw; font-size:clamp(9px,2.05cqh,.9375rem); line-height:1.12; color:#cfe3c8; opacity:{{ labelOp }}; transition:opacity .7s ease; pointer-events:none">
+          <span style="font-family:'Cinzel',Georgia,serif; font-weight:600; font-size:.94em; letter-spacing:.06em">Narrative Level 2</span>
+          <span style="font-style:italic">…containing the life of Vyāsa and the Kuru clan, narrated to Janamejay</span>
+        </div>
+        <div aria-hidden="true" style="position:absolute; top:50%; left:12.593%; width:6.019%; transform:translateY(-50%); display:flex; align-items:center; justify-content:center; font-family:'Cinzel',Georgia,serif; font-weight:600; font-size:clamp(11px,3cqh,1.25rem); letter-spacing:.04em; color:#cfe3c8; opacity:{{ labelOp }}; transition:opacity .7s ease; pointer-events:none">L2</div>
+
+        <div aria-hidden="true" style="position:absolute; top:25.315%; left:18.611%; width:62.778%; height:8.186%; display:flex; align-items:center; justify-content:space-between; gap:2cqw; padding:0 1.6cqw; font-size:clamp(9px,2.05cqh,.9375rem); line-height:1.12; color:#c6dcc0; opacity:{{ labelOp }}; transition:opacity .7s ease; pointer-events:none">
+          <span style="font-style:italic">…Rishi Vyās composed…</span>
+          <span style="font-style:italic">…called Jaya</span>
+        </div>
+        <div aria-hidden="true" style="position:absolute; bottom:25.315%; left:18.611%; width:62.778%; height:8.186%; display:flex; align-items:center; justify-content:space-between; gap:2cqw; padding:0 1.6cqw; font-size:clamp(9px,2.05cqh,.9375rem); line-height:1.12; color:#c6dcc0; opacity:{{ labelOp }}; transition:opacity .7s ease; pointer-events:none">
+          <span style="font-family:'Cinzel',Georgia,serif; font-weight:600; font-size:.94em; letter-spacing:.06em">Narrative Level 1</span>
+          <span style="font-style:italic">…presents the war narrative</span>
+        </div>
+        <div aria-hidden="true" style="position:absolute; top:50%; left:18.611%; width:6.019%; transform:translateY(-50%); display:flex; align-items:center; justify-content:center; font-family:'Cinzel',Georgia,serif; font-weight:600; font-size:clamp(11px,3cqh,1.25rem); letter-spacing:.04em; color:#c6dcc0; opacity:{{ labelOp }}; transition:opacity .7s ease; pointer-events:none">L1</div>
+
+        <div aria-hidden="true" style="position:absolute; inset:33.501% 24.630%; display:flex; align-items:center; justify-content:center; text-align:center; padding:3cqw; opacity:{{ coreTextOp }}; transition:opacity .7s ease; pointer-events:none">
+          <p style="margin:0; max-width:44cqw; font-size:clamp(13px,2.8cqw,1.25rem); line-height:1.45; font-style:italic; color:#2a1505; text-wrap:balance">…the story of the Kuru Clan</p>
+        </div>
+
+        <div style="position:absolute; inset:33.501% 24.630%; display:flex; align-items:center; justify-content:center; text-align:center; padding:1.5cqw; opacity:{{ fwOp1 }}; transition:{{ fwTrans1 }}; pointer-events:none">
+          <p style="margin:0; max-width:46cqw; font-size:clamp(15px,3.4cqw,1.375rem); line-height:1.5; color:{{ line1Color }}; font-style:italic; text-wrap:balance">The Core is the content all four layers exist to preserve and transmit across time.</p>
+        </div>
+        <div style="position:absolute; inset:33.501% 24.630%; display:flex; align-items:center; justify-content:center; text-align:center; padding:1.5cqw; opacity:{{ fwOp2 }}; transition:{{ fwTrans2 }}; pointer-events:none">
+          <p style="margin:0; max-width:46cqw; font-size:clamp(15px,3.4cqw,1.375rem); line-height:1.5; color:#e8dcc8; font-style:italic; text-wrap:balance">The outermost frame (L4) contains all others.</p>
+        </div>
+        <div style="position:absolute; inset:33.501% 24.630%; display:flex; align-items:center; justify-content:center; text-align:center; padding:1.5cqw; opacity:{{ fwOp3 }}; transition:{{ fwTrans3 }}; pointer-events:none">
+          <p style="margin:0; max-width:46cqw; font-size:clamp(15px,3.4cqw,1.375rem); line-height:1.5; color:#e8dcc8; font-style:italic; text-wrap:balance">The narrators in each layer recount not only what a previous narrator said…</p>
+        </div>
+        <div style="position:absolute; inset:33.501% 24.630%; display:flex; align-items:center; justify-content:center; text-align:center; padding:1.5cqw; opacity:{{ fwOp4 }}; transition:{{ fwTrans4 }}; pointer-events:none">
+          <p style="margin:0; max-width:46cqw; font-size:clamp(15px,3.4cqw,1.375rem); line-height:1.5; color:#e8dcc8; font-style:italic; text-wrap:balance">…but also when and how their audience asked for a story.</p>
+        </div>
+        <div style="position:absolute; inset:33.501% 24.630%; display:flex; align-items:center; justify-content:center; text-align:center; padding:1.5cqw; opacity:{{ fwOp5 }}; transition:{{ fwTrans5 }}; pointer-events:none">
+          <p style="margin:0; max-width:46cqw; font-size:clamp(15px,3.4cqw,1.375rem); line-height:1.5; color:#e8dcc8; font-style:italic; text-wrap:balance">This is the framework I developed to visualise the Mahābhārat…</p>
+        </div>
+        <div style="position:absolute; inset:33.501% 24.630%; display:flex; align-items:center; justify-content:center; text-align:center; padding:1.5cqw; opacity:{{ fwOp6 }}; transition:{{ fwTrans6 }}; pointer-events:none">
+          <p style="margin:0; max-width:46cqw; font-size:clamp(15px,3.4cqw,1.375rem); line-height:1.5; color:#e8dcc8; font-style:italic; text-wrap:balance">…as a way to understand how any sentence in the Epic reaches us across time.</p>
+        </div>
+      </div>
+      </div>
+
+      <div style="position:relative; flex-shrink:0; width:min(760px,94vw,68vh,calc(1.25 * (100vh - 240px))); height:min(24vh,196px); min-height:112px; overflow:hidden">
+        <div style="position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:.375rem; opacity:{{ botAOp }}; transition:opacity .55s ease">
+          <p style="margin:0; font-size:clamp(11px,min(.8125rem,1.95vh),.8125rem); line-height:1.5; color:#c2b191; font-style:italic; opacity:{{ heroDisclaimerOpacity }}; transition:opacity .5s ease; text-wrap:pretty">{{ heroDisclaimer }}</p>
+          <span aria-hidden="true" style="animation:cueBob 2.4s ease-in-out infinite; font-size:16px; font-family:'Cinzel',Georgia,serif">↓</span>
+          <p style="margin:0; font-family:'Cinzel',Georgia,serif; font-size:.6875rem; letter-spacing:.12em; text-transform:uppercase; color:#91805f; line-height:1.7">Based on Bibek Debroy's English Translation<br>of Mahābhārat's BORI Critical Edition</p>
+        </div>
+
+        <div aria-live="polite" style="position:absolute; inset:0; opacity:{{ botBOp }}; transition:opacity .55s ease">
+          <div style="position:absolute; inset:0 0 {{ textPadBottom }}; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; padding-top:.375rem; text-align:center">
+          <sc-if value="{{ viewerIsQuote }}">
+            <blockquote style="margin:0; padding-left:1.25rem; border-left:3px solid #7a6538; text-align:left; font-style:italic; font-size:clamp(12px,min(1.5vw,2.4vh),1.0625rem); line-height:1.65; color:#e8dcc8; animation:{{ sentenceAnim }} .45s ease both; text-wrap:pretty">{{ viewerSentence }}
+              <cite style="display:block; margin-top:.4375rem; font-style:normal; font-family:'Cinzel',Georgia,serif; font-size:.75rem; letter-spacing:.1em; text-transform:uppercase; color:#c9a85c">{{ viewerCite }}</cite>
+            </blockquote>
+          </sc-if>
+          <sc-if value="{{ viewerIsBody }}">
+            <p style="margin:0; font-size:clamp(13px,min(1.7vw,2.6vh),1.1875rem); line-height:1.55; color:#e8dcc8; animation:{{ sentenceAnim }} .45s ease both; text-wrap:pretty">{{ viewerSentence }}</p>
+          </sc-if>
+          </div>
+          <p style="position:absolute; left:0; right:0; bottom:min(1.375rem,2.6vh); margin:0 auto; max-width:70ch; height:min(3.75rem,10vh); display:flex; align-items:center; justify-content:center; text-align:center; font-size:clamp(11px,min(.8125rem,1.95vh),.8125rem); line-height:1.5; font-style:italic; color:#c2b191; opacity:{{ disclaimerOp }}; transition:opacity .4s ease; text-wrap:pretty">{{ viewerDisclaimer }}</p>
+        </div>
+
+        <div style="position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.625rem; opacity:{{ botCOp }}; pointer-events:{{ botCEvents }}; transition:opacity .55s ease">
+          <button type="button" onClick="{{ downloadFramework }}" style="min-height:46px; padding:0 1.5rem; background:transparent; border:1px solid #6f9160; color:#8fbf7a; font-family:'Cinzel',Georgia,serif; font-size:.6875rem; letter-spacing:.14em; text-transform:uppercase; cursor:pointer; transition:background .3s ease, color .3s ease, border-color .3s ease" style-hover="background:#8fbf7a; color:#14200f; border-color:#8fbf7a">{{ dlLabel }}</button>
+          <p style="margin:0; font-size:clamp(11px,min(.8125rem,1.95vh),.8125rem); line-height:1.5; font-style:italic; color:#c2b191">A PNG of the diagram, credited to the author.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section ref="{{ refStageRef }}" id="reference" aria-label="Reference — who, where and what" style="position:relative; z-index:1; height:{{ refHeight }}">
+    <div aria-hidden="{{ panelAria2 }}" style="position:fixed; inset:0; background:#1a1410; opacity:{{ panelOp2 }}; visibility:{{ panelVis2 }}; pointer-events:{{ panelEv2 }}; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; padding:2vh max(min(3vw,1.25rem),2.75rem) 1.5vh; overflow:hidden">
+      <div style="position:relative; flex-shrink:0; width:100%; height:min(21vh,172px); min-height:100px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; overflow:hidden">
+        <p style="margin:0 0 .4375rem; font-family:'Cinzel',Georgia,serif; font-size:.875rem; letter-spacing:.22em; text-transform:uppercase; color:#c9a85c">Reference</p>
+        <h2 aria-live="polite" style="margin:0 0 .3125rem; font-family:'Cinzel',Georgia,serif; font-size:clamp(1.25rem,min(3.6vw,4.2vh),2.25rem); font-weight:600; line-height:1.2; letter-spacing:.03em; color:#e8dcc8; animation:{{ refAnim }} .5s ease both">{{ refTitle }}</h2>
+        <p style="margin:0; max-width:60ch; font-size:clamp(.9375rem,min(1.7vw,2.3vh),1.1875rem); font-style:italic; color:#d5c5a8; text-wrap:pretty; animation:{{ refAnim }} .5s ease both">{{ refSubtitle }}</p>
+      </div>
+
+      <div style="flex:1 1 auto; min-height:0; width:100%; display:flex; align-items:center; justify-content:center; margin:.5vh 0">
+        <div style="position:relative; height:100%; width:auto; max-width:min(1130px,94vw); aspect-ratio:1080/794; container-type:size">
+          <div style="position:absolute; inset:0.756% 0.556%; display:grid; grid-template-columns:{{ refCols }}; grid-template-rows:1fr 1fr; gap:1px; background:#3d3228; border:1px solid #3d3228">
+          <sc-for list="{{ refCells }}" as="c" hint-placeholder-count="8">
+            <div style="background:#1a1410; padding:3.4cqw 3.6cqw; display:flex; flex-direction:column; justify-content:center; gap:1.7cqh">
+              <p style="margin:0; font-size:clamp(17px,3.4cqh,1.75rem); line-height:1.28; font-style:italic; color:#e8dcc8; text-wrap:pretty; animation:{{ c.anim }} .5s ease both">{{ c.term }}</p>
+              <p style="margin:0; font-size:clamp(13px,2.6cqh,1.25rem); line-height:1.55; color:#a99a83; text-wrap:pretty; animation:{{ c.anim }} .5s ease both">{{ c.gloss }}</p>
+            </div>
+          </sc-for>
+          </div>
+        </div>
+      </div>
+
+      <div style="flex-shrink:0; height:min(24vh,196px); min-height:112px; display:flex; align-items:center; justify-content:center; gap:1.25rem">
+        <sc-for list="{{ refTabs }}" as="t" hint-placeholder-count="3">
+          <span style="font-family:'Cinzel',Georgia,serif; font-size:.6875rem; letter-spacing:.14em; text-transform:uppercase; color:{{ t.color }}; transition:color .45s ease">{{ t.label }}</span>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section ref="{{ sourcesRef }}" id="sources" style="position:relative; z-index:1; height:{{ panelHeight }}">
+    <div aria-hidden="{{ panelAria3 }}" style="position:fixed; inset:0; background:#1a1410; opacity:{{ panelOp3 }}; visibility:{{ panelVis3 }}; pointer-events:{{ panelEv3 }}; display:flex; align-items:center; justify-content:center; padding:min(8vh,4.5rem) min(13vw,176px) min(8vh,4.5rem) clamp(2.75rem,6vw,4rem); overflow:hidden">
+      <div style="width:100%; max-width:960px; display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); column-gap:clamp(2rem,5vw,4rem); row-gap:min(4.5vh,2.5rem); align-items:start">
+        <header style="grid-column:1/-1; max-width:58ch">
+          <p style="margin:0 0 .5rem; font-family:'Cinzel',Georgia,serif; font-size:.75rem; letter-spacing:.22em; text-transform:uppercase; color:#c9a85c">Apparatus</p>
+          <h2 style="margin:0 0 min(.875rem,1.8vh); font-family:'Cinzel',Georgia,serif; font-size:clamp(1.375rem,min(3.2vw,4vh),2.375rem); font-weight:600; letter-spacing:.04em; color:#e8dcc8">Sources</h2>
+          <p style="margin:0; font-size:clamp(14px,min(1.1875rem,2.1vh),1.1875rem); line-height:1.6; font-style:italic; color:#d5c5a8; text-wrap:pretty">This reading works only from the Critical Edition and its standard English translation. Page references in the quotations above are to Debroy's volumes.</p>
+        </header>
+
+        <div>
+          <p style="margin:0 0 min(1.125rem,2.2vh); font-family:'Cinzel',Georgia,serif; font-size:.6875rem; letter-spacing:.16em; text-transform:uppercase; color:#c9a85c">Cited editions</p>
+          <div style="display:flex; flex-direction:column; gap:min(1.375rem,2.6vh)">
+            <sc-for list="{{ sources }}" as="s" hint-placeholder-count="3">
+              <div>
+                <p style="margin:0 0 .25rem; font-size:clamp(14px,min(1.0625rem,1.9vh),1.0625rem); font-style:italic; color:#e8dcc8; line-height:1.4">{{ s.title }}</p>
+                <p style="margin:0; max-width:46ch; font-size:clamp(12px,min(.9375rem,1.7vh),.9375rem); line-height:1.6; color:#a1907a; text-wrap:pretty">{{ s.detail }}</p>
+              </div>
+            </sc-for>
+          </div>
+          <p style="margin:min(2.6vh,1.5rem) 0 0; font-family:'Cinzel',Georgia,serif; font-size:.625rem; letter-spacing:.12em; text-transform:uppercase; color:#91805f; line-height:1.8">Illustrations are the author's own AI-generated visualisations, not historical artefacts</p>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:min(3.4vh,2rem); align-items:flex-start">
+          <div>
+            <p style="margin:0 0 .5rem; font-family:'Cinzel',Georgia,serif; font-size:.6875rem; letter-spacing:.16em; text-transform:uppercase; color:#c9a85c">How to cite this page</p>
+            <p style="margin:0 0 min(1.125rem,2.2vh); max-width:44ch; font-size:clamp(14px,min(1.0625rem,1.9vh),1.0625rem); line-height:1.65; color:#e8dcc8; text-wrap:pretty">Kanti, Anupriy. “The Four Narrative Layers of the Mahābhārata. Viz” <em style="color:#c9a85c">Mythematical</em>, 2026.</p>
+            <button type="button" onClick="{{ copyCitation }}" style="min-height:46px; padding:0 1.25rem; background:transparent; border:1px solid #7a6538; color:#c9a85c; font-family:'Cinzel',Georgia,serif; font-size:.6875rem; letter-spacing:.12em; text-transform:uppercase; cursor:pointer; transition:background .3s ease, color .3s ease" style-hover="background:#c9a85c; color:#1a1410">{{ citeLabel }}</button>
+          </div>
+          <div>
+            <p style="margin:0 0 .5rem; font-family:'Cinzel',Georgia,serif; font-size:.6875rem; letter-spacing:.16em; text-transform:uppercase; color:#c9a85c">A note on method</p>
+            <p style="margin:0; max-width:48ch; font-size:clamp(12px,min(.9375rem,1.7vh),.9375rem); line-height:1.7; color:#a1907a; text-wrap:pretty">The four-layer model is a reading of the Critical Edition's own framing apparatus, not a claim about the Epic's compositional history. Where the text names its narrators and their audiences, this page follows those names.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section ref="{{ aboutRef }}" id="about" style="position:relative; z-index:1; height:{{ panelHeight }}">
+    <div aria-hidden="{{ panelAria4 }}" style="position:fixed; inset:0; background:#1a1410; opacity:{{ panelOp4 }}; visibility:{{ panelVis4 }}; pointer-events:{{ panelEv4 }}; display:flex; flex-direction:column; overflow:hidden">
+      <div style="flex:1 1 auto; min-height:0; display:flex; align-items:center; justify-content:center; padding:min(7vh,4rem) min(13vw,176px) min(3vh,1.5rem) clamp(2.75rem,6vw,4rem)">
+        <div style="width:100%; max-width:960px; display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); column-gap:clamp(2rem,5vw,4rem); row-gap:min(4vh,2.25rem); align-items:start">
+          <header style="grid-column:1/-1">
+            <p style="margin:0 0 .5rem; font-family:'Cinzel',Georgia,serif; font-size:.75rem; letter-spacing:.22em; text-transform:uppercase; color:#c9a85c">The author</p>
+            <h2 style="margin:0; font-family:'Cinzel',Georgia,serif; font-size:clamp(1.375rem,min(3.2vw,4vh),2.375rem); font-weight:600; letter-spacing:.04em; color:#e8dcc8">Anupriy Kanti</h2>
+          </header>
+          <div style="display:flex; flex-direction:column; gap:min(2.6vh,1.375rem)">
+            <div style="width:min(184px,20vw,22vh); aspect-ratio:1/1; overflow:hidden">
+              <img src="images/author-portrait.webp" alt="Anupriy Kanti" style="width:100%; height:100%; object-fit:cover; display:block">
+            </div>
+            <div>
+              <p style="margin:0 0 .375rem; font-family:'Cinzel',Georgia,serif; font-size:.6875rem; letter-spacing:.12em; text-transform:uppercase; color:#91805f">Part of the series</p>
+              <p style="margin:0; font-size:clamp(13px,min(1.0625rem,1.9vh),1.0625rem); font-style:italic"><a href="https://mythematical.substack.com/p/four-boundaries-of-mahabharat" target="_blank" rel="noopener">4 Boundaries of the Mahābhārat</a></p>
+            </div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:min(2.6vh,1.375rem); align-items:flex-start">
+            <p style="margin:0; max-width:50ch; font-size:clamp(14px,min(1.1875rem,2.1vh),1.1875rem); line-height:1.6; font-style:italic; color:#e8dcc8; text-wrap:pretty">Anupriy Kanti is a storyteller and UX leader who loves building experiences and finding stories that explore, explain, and express Life as we know it.</p>
+            <p style="margin:0; max-width:52ch; font-size:clamp(12px,min(1rem,1.8vh),1rem); line-height:1.7; color:#a1907a; text-wrap:pretty">His research and practice are fuelled by a fascination with all things Too Fantastical — which turned into the platform <a href="/"><em>Mythematical</em></a>, where he explores global mythic traditions through structured analysis of narrative motifs and symbolic frameworks.</p>
+            <button type="button" onClick="{{ copyLink }}" style="min-height:46px; padding:0 1.25rem; background:transparent; border:1px solid #7a6538; color:#c9a85c; font-family:'Cinzel',Georgia,serif; font-size:.6875rem; letter-spacing:.12em; text-transform:uppercase; cursor:pointer; transition:background .3s ease, color .3s ease" style-hover="background:#c9a85c; color:#1a1410">{{ linkLabel }}</button>
+          </div>
+        </div>
+      </div>
+      <footer style="flex-shrink:0; padding:0 min(13vw,176px) min(3.2vh,1.6rem) clamp(2.75rem,6vw,4rem); text-align:center; display:flex; flex-direction:column; gap:.25rem">
+        <p style="margin:0; font-size:clamp(12px,min(1rem,1.8vh),1rem); color:#a1907a">Framework by <strong style="color:#e8dcc8">Anupriy Kanti</strong> · <a href="https://mythematical.substack.com/p/four-boundaries-of-mahabharat" target="_blank" rel="noopener"><em>Essay: “4 Boundaries of the Mahābhārat”</em></a></p>
+        <p style="margin:0; font-size:clamp(10px,min(.875rem,1.6vh),.875rem); color:#98876c">Primary source: Bibek Debroy's translation of the BORI Critical Edition (Penguin, 2010–2014)</p>
+      </footer>
+    </div>
+  </section>
+</div>
+
+<template id="__bundler_thumbnail">
+  <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+    <rect width="120" height="120" fill="#1a1410"></rect>
+    <rect x="36" y="36" width="48" height="48" fill="none" stroke="#3a5a33" stroke-width="2"></rect>
+    <rect x="44" y="44" width="32" height="32" fill="none" stroke="#c9a85c" stroke-width="2"></rect>
+    <rect x="52" y="52" width="16" height="16" fill="none" stroke="#c9a85c" stroke-width="2"></rect>
+    <rect x="57" y="57" width="6" height="6" fill="#f5f0e8"></rect>
+  </svg>
+</template></x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;pace&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:95,&quot;tsType&quot;:&quot;number&quot;,&quot;min&quot;:60,&quot;max&quot;:140,&quot;step&quot;:5,&quot;unit&quot;:&quot;vh&quot;,&quot;section&quot;:&quot;Scroll&quot;,&quot;label&quot;:&quot;Scroll pace per step&quot;},&quot;outerLayerDim&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:0.42,&quot;tsType&quot;:&quot;number&quot;,&quot;min&quot;:0.15,&quot;max&quot;:0.8,&quot;step&quot;:0.02,&quot;section&quot;:&quot;Section 2&quot;,&quot;label&quot;:&quot;Dim of outer layer images&quot;}}">
+const HERO_SENTENCES = [
+  'We all know that Vyās is considered to be the author of the Mahābhārat.',
+  'But is it from him that we are hearing the story being told?',
+  'Contrary to the popular perception, the Epic does not come directly to us from him (or Lord Ganesh*) or any single authorial voice.',
+  'It comes through many authorial voices across multiple frame tales, best understood as a series of narrative layers.',
+  'Each authorial voice in their layer narrates the events to a particular set of audience, recounting all the interactions in the inner layers.',
+  'Experience The Layers',
+];
+
+const HERO_IN = 'opacity .5s ease .3s', HERO_OUT = 'opacity .26s ease 0s';
+
+const HERO_DISCLAIMER = '*The episode of\u00a0Vyās dictating and\u00a0Lord Ganesh writing  \nis considered to\u00a0be an\u00a0interpolation, i.e. a\u00a0later addition.';
+
+// outer → inner. dStroke / dFill are the Overview (phase C) diagram colours.
+const LAYERS = [
+  { id:'L4', level:0, stroke:'#4a7a4a', dStroke:'#8fbf7a', dFill:'#3a5a33' },
+  { id:'L3', level:1, stroke:'#3a6b4a', dStroke:'#7cae6a', dFill:'#2e4a2c' },
+  { id:'L2', level:2, stroke:'#2a5a3a', dStroke:'#6a9c5c', dFill:'#24402a' },
+  { id:'L1', level:3, stroke:'#1e4a30', dStroke:'#5b8f52', dFill:'#1b3524' },
+  { id:'Core', level:4, stroke:'#c9a85c', dStroke:'#c9a85c', dFill:'#f5f0e8' },
+];
+
+// Label copy for the Overview diagram, mirrored in the PNG export.
+const DIAGRAM_LABELS = [
+  { color:'#e4f0d8', tag:'L4', level:'Narrative Level 4', topL:'…The Final Author composed…', topR:'…called Mahābhārat', botR:'…referring to Sauti in the third person, addressing the Final Audience' },
+  { color:'#d8ead0', tag:'L3', level:'Narrative Level 3', topL:'…Ugrashravā Sauti gave an account (of what)…', topR:'…called Mahābhārat', botR:'…narrating the history of Vaisampāyan & Janamejay to Shaunak' },
+  { color:'#cfe3c8', tag:'L2', level:'Narrative Level 2', topL:'…Rishi Vaishampāyan gave an account (of what)…', topR:'…called Bhārat', botR:'…containing the life of Vyāsa and the Kuru clan, narrated to Janamejay' },
+  { color:'#c6dcc0', tag:'L1', level:'Narrative Level 1', topL:'…Rishi Vyās composed…', topR:'…called Jaya', botR:'…presents the war narrative' },
+];
+const CORE_LABEL = '…the story of the Kuru Clan';
+
+const VIEWER_LAYERS = [
+  { id:'L4', narrator:'The Final Author', audience:'The Final Audience (Us)',
+    textName:'Mahābhārat', context:'The outermost compositional frame',
+    body:[
+      'At the beginning of the epic, we hear someone invoking the Goddess Saraswati and then proceeding to narrate to us, the final audience.',
+      'Could this be Vyās speaking? Hard to say, but it is very unlikely as Vyās comes much later.',
+      'The voice is only heard again at the very end of Harivamsh, asking us if we want to know anything else.',
+    ], quote:null, quoteSource:null },
+  { id:'L3', narrator:'Ugrashravās Sauti', audience:'Shaunak & the Sages',
+    textName:'Mahābhārat', context:'12-year sacrifice · Naimishāranya Forest',
+    body:[
+      'The Final authorial voice sets up the next layer, where a wandering bard, Ugrashravās Sauti, visits Naimishāranya forest and is welcomed by sage Shaunak and others performing a 12-year sacrifice.',
+      'They welcome Sauti and ask him about his travels. Upon hearing what Sauti had witnessed at Janamejaya\u2019s snake sacrifice, Shaunak asks what he would like to narrate.',
+      { text:'They ask him to recite Vyāsa\u2019s masterpiece as Sauti\u2019s father, Lomaharsh*, used to.',
+        disclaimer:'*There is a backstory about the fate of Lomaharsh (also known as Romaharshana) involving Balarām and why Sauti took up his father\u2019s work, but it is not part of the Mahābhārat.' },
+      'This does indicate that Shaunak and the sages either had already heard the story and wanted to hear it again, or at least knew of its existence.',
+      'Before starting the narration, Sauti says something peculiar: that the epic he is about to recite has no single entry point — one can choose to enter it from different moments.',
+    ],
+    quote:'“Some read Bharata from the story of Manu, others from the story of Astika, still others from the story of Uparichara. Some brahmanas read the entire text.”',
+    quoteSource:'Anukramanika Parv, p. 5 · Bibek Debroy trans.' },
+  { id:'L2', narrator:'Rishi Vaishampāyan', audience:'King Janamejay',
+    textName:'Bhārat', context:'Sarpa Satra · the Snake Sacrifice',
+    body:[
+      'Within the account of Sauti, a second frame opens: Vaishampāyan — a direct disciple of Vyās — recited the full Bhārat to King Janamejay at the great Sarpa Satra, the snake sacrifice.',
+      'Sauti was present at this recitation. He now transmits what he witnessed to Shaunak, folding the second frame inside the third.',
+    ], quote:null, quoteSource:null },
+  { id:'L1', narrator:'Sanjay', audience:'King Dhritarāshtra',
+    textName:'Jaya', context:'The war · Sanjay witnesses and relays',
+    body:[
+      'Within Vaishampāyan\u2019s narration, a new frame opens where the events before, during and after the war are told in detail.',
+      'Vyās himself is a character who influences the plot very often. This frame has many stories being told time and again to various characters.',
+      'But this frame becomes a narrative layer with regard to the main war when the blind king Dhritarāshtr wants to know what is happening on the battlefield while being in his palace.',
+      'Vyās grants his advisor and charioteer, Sanjay, the ability to witness, remember and relay the war in its entirety.',
+    ], quote:null, quoteSource:null },
+  { id:'Core', narrator:null, audience:null,
+    textName:null, context:'Kurukshetra · The War of the Kuru Clan',
+    body:[
+      'The Bhagavat Gītā — the dialogue between Krishn and Arjun in the middle of the battlefield — sits in the core frame, being narrated by Sanjay to Dhritarāshtr.',
+      'The actual events in the war are mediated through the nested narrative layers, transmitted by different authorial voices to their respective audience across time.',
+      'The Epic, as we have received it, is always aware of itself as a retelling, retaining the interactions between all authorial voices and the audience.',
+    ], quote:null, quoteSource:null },
+];
+
+const REF_PHASES = [
+  { title:"Who's Who?", tab:0,
+    subtitle:'The sage who composed the Epic, and the voices who carry it in Layer 3.',
+    cols:'1fr 1fr',
+    items:[
+      { term:'Ugrashravās Sauti', gloss:'The wandering bard who recites the whole Mahābhārat at Namishāranyah. The narrating voice of Layer 3.' },
+      { term:'Kulpati Shaunak', gloss:'The sage presiding over the twelve-year sacrifice, who asks for the recitation. The listening voice of Layer 3.' },
+      { term:'Lomharsh / Romharsh', gloss:'Sauti\u2019s father and a reciter before him, named as the model for this telling. Invoked in Layer 3.' },
+      { term:'Krishn Dwāpāyan Vēd Vyās', gloss:'The sage who composed Jaya, the innermost named text, and taught Vaishampāyan. The author of Layer 1.' },
+    ] },
+  { title:"Who's Who?", tab:0,
+    subtitle:'The reciter and listener of Layer 2, and the two voices of Layer 1.',
+    cols:'1fr 1fr',
+    items:[
+      { term:'Vaishampāyan', gloss:'Vyās\u2019s disciple, who recites the Bhārat at the snake sacrifice with Vyās present. The narrating voice of Layer 2.' },
+      { term:'Janmējay', gloss:'The Kuru king who convenes that sacrifice, and hears the Bhārat recited there. The listening voice of Layer 2.' },
+      { term:'Sanjay', gloss:'Dhritrashtr\u2019s advisor and charioteer, granted the sight to witness the war entire. The narrating voice of Layer 1.' },
+      { term:'Dhritrashtr', gloss:'The blind Kuru king in his palace, who asks to know how the war proceeds. The listening voice of Layer 1.' },
+    ] },
+  { title:"Where's Where?", tab:1,
+    subtitle:'The four settings where those recitations take place.',
+    cols:'1fr 1fr',
+    items:[
+      { term:'Namishāranyah', gloss:'The forest where Sauti recites to Shaunak and the sages, during a twelve-year sacrifice. The setting of Layer 3.' },
+      { term:'Hastināpur', gloss:'The Kuru capital. In Dhritrashtr\u2019s palace here, Sanjay relays the war as it happens — the setting of Layer 1.' },
+      { term:'Sarpa Satra', gloss:'Janmējay\u2019s snake sacrifice, during which Vaishampāyan recites the Bhārat in the presence of Vyās. The setting of Layer 2.' },
+      { term:'Kurkshetr', gloss:'The battlefield of the Kuru war — the Core that all four layers exist to preserve and transmit.' },
+    ] },
+  { title:"What's What?", tab:2,
+    subtitle:'The name the text carries at each layer of its transmission.',
+    cols:'1fr 1fr',
+    items:[
+      { term:'Jayah', gloss:'\u201cVictory\u201d. Vyās\u2019s original composition, and the text at Layer 1.' },
+      { term:'Bhārat', gloss:'The text as recited by Vaishampāyan to Janmējay, at Layer 2.' },
+      { term:'Mahābhārat', gloss:'The text at Layers 3 and 4 — the version that has reached us.' },
+      { term:'Harivamsh', gloss:'The khilā, or appendix, of the Critical Edition: one book in three sections, on Krishn\u2019s ancestry.' },
+    ] },
+];
+
+const REF_TABS = ['Who', 'Where', 'What'];
+const R_SLOTS = REF_PHASES.length;
+function decodeRef(slot) {
+  return { p: Math.min(REF_PHASES.length - 1, Math.max(0, slot)) };
+}
+
+const SOURCES = [
+  { title:'The Mahābhārata: Critical Edition', detail:'Ed. V. S. Sukthankar, S. K. Belvalkar and others. 19 vols. Poona: Bhandarkar Oriental Research Institute, 1933–1966. The BORI text this reading is based on.' },
+  { title:'The Mahabharata, trans. Bibek Debroy', detail:'10 vols, unabridged. New Delhi: Penguin, 2010–2014. All quotations and page references above are to this translation.' },
+  { title:'Harivamsha, trans. Bibek Debroy', detail:'New Delhi: Penguin, 2016. The khilā of the Critical Edition, and the source for boundaries B3 and B4.' },
+];
+
+const CITATION = 'Kanti, Anupriy. "The Four Narrative Layers of the Mahābhārata. Viz" Mythematical, 2026.';
+
+const VB_W = 1080, VB_H = 794, PAD = 6, INSET = 65;
+function frameRect(level) {
+  const x = PAD + level * INSET, y = x;
+  return { x, y, w: VB_W - x * 2, h: VB_H - y * 2 };
+}
+
+const SUB_STEPS = (() => {
+  const out = [];
+  VIEWER_LAYERS.forEach((layer, layerIdx) => {
+    layer.body.forEach(s => {
+      const text = (typeof s === 'object' && s.text) ? s.text : s;
+      const disclaimer = (typeof s === 'object' && s.disclaimer) ? s.disclaimer : null;
+      out.push({ layerIdx, content: text, type: 'body', disclaimer });
+    });
+    if (layer.quote) out.push({ layerIdx, content: layer.quote, cite: layer.quoteSource, type: 'quote', disclaimer: null });
+  });
+  return out;
+})();
+
+const A_COUNT = HERO_SENTENCES.length;
+const B_COUNT = SUB_STEPS.length;
+const C_LINES = 6;         // the six closing lines, centred in the Core
+const C_DWELL = 2;         // diagram arrives, then holds for a beat
+const C_DRAIN = 1;         // green fills drain back to bare outlines
+const C_COUNT = C_DWELL + C_DRAIN + C_LINES;
+const N_SLOTS = A_COUNT + B_COUNT + C_COUNT;
+
+function decodeSlot(slot) {
+  if (slot < A_COUNT) return { phase: 'A', i: slot };
+  if (slot < A_COUNT + B_COUNT) return { phase: 'B', i: slot - A_COUNT };
+  return { phase: 'C', i: Math.min(C_COUNT - 1, slot - A_COUNT - B_COUNT) };
+}
+
+class Component extends DCLogic {
+  state = { slot: 0, refSlot: 0, selected: null, ctaHover: false, section: 'stage', cited: false, copied: false, dl: false };
+  stageRef = React.createRef();
+  refStageRef = React.createRef();
+  sourcesRef = React.createRef();
+  aboutRef = React.createRef();
+
+  componentDidMount() {
+    this._sections = () => [this.stageRef, this.refStageRef, this.sourcesRef, this.aboutRef].map(r => r.current);
+
+    // Every panel is fixed to the viewport; its section is only scroll travel,
+    // and carries NO background of its own — a section background would be an
+    // opaque rectangle scrolling up over the outgoing panel.
+    // Hand-off is sequential, not a simultaneous crossfade: over the FADE window
+    // the outgoing panel is gone by OUT_END, the incoming one starts at IN_START,
+    // so there is a beat of bare ground between them (never two headlines at once).
+    this._onScroll = () => {
+      const vh = window.innerHeight, FADE = vh * 0.6;
+      const OUT_END = 0.42, IN_START = 0.58;
+      const fadeIn = t => t <= IN_START ? 0 : Math.min(1, (t - IN_START) / (1 - IN_START));
+      const fadeOut = t => t >= OUT_END ? 0 : 1 - t / OUT_END;
+      const els = this._sections();
+      const prog = [], tins = [], covered = [];
+      els.forEach((el) => {
+        if (!el) { prog.push(0); tins.push(0); covered.push(true); return; }
+        const b = el.getBoundingClientRect();
+        const h = el.offsetHeight || 1;
+        prog.push(Math.min(1, Math.max(0, -b.top / h)));
+        tins.push(Math.min(1, Math.max(0, (FADE - b.top) / FADE)));
+        covered.push(b.bottom <= 0);
+      });
+      const ops = tins.map((t, i) => {
+        if (i < els.length - 1 && covered[i]) return 0;
+        const outgoing = i < els.length - 1 ? fadeOut(tins[i + 1]) : 1;
+        return Math.round(Math.min(fadeIn(t), outgoing) * 1000) / 1000;
+      });
+      this._ops = ops;
+      this._p = prog[0];
+
+      const next = {};
+      const slot = Math.min(N_SLOTS - 1, Math.floor(prog[0] * N_SLOTS));
+      if (slot !== this.state.slot) next.slot = slot;
+      const rslot = Math.min(R_SLOTS - 1, Math.floor(prog[1] * R_SLOTS));
+      if (rslot !== this.state.refSlot) next.refSlot = rslot;
+
+      const ids = ['stage', 'reference', 'sources', 'about'];
+      let ai = 0;
+      els.forEach((el, i) => { if (el && el.getBoundingClientRect().top <= 1) ai = i; });
+      if (ids[ai] !== this.state.section) next.section = ids[ai];
+
+      const key = ops.map(o => o.toFixed(2)).join(',');
+      const moved = key !== this._opKey || Math.abs(prog[0] - (this._lastP || 0)) > 0.004;
+      this._opKey = key; this._lastP = prog[0];
+      if (Object.keys(next).length) this.setState(next);
+      else if (moved) this.forceUpdate();
+    };
+    window.addEventListener('scroll', this._onScroll, { passive: true });
+    this._onScroll();
+
+    this._keys = (e) => {
+      if (e.key === 'Escape') { this.setState({ selected: null }); return; }
+      if (this.state.section !== 'stage') return;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); this.goSlot(1); }
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); this.goSlot(-1); }
+    };
+    document.addEventListener('keydown', this._keys);
+  }
+
+  componentWillUnmount() {
+    window.removeEventListener('scroll', this._onScroll);
+    document.removeEventListener('keydown', this._keys);
+  }
+
+  scrollToSlot(n) {
+    const el = this.stageRef.current;
+    if (!el) return;
+    const target = Math.min(N_SLOTS - 1, Math.max(0, n));
+    window.scrollTo({ top: el.offsetTop + el.offsetHeight * ((target + 0.5) / N_SLOTS), behavior: 'smooth' });
+    this.setState({ slot: target });
+  }
+
+  goSlot(dir) { this.scrollToSlot(this.state.slot + dir); }
+
+  // Redraws the labelled Overview diagram onto a canvas and downloads it as a PNG,
+  // with the author's name set vertically in the band between the outer two frames.
+  async exportFramework() {
+    if (this._dlBusy) return;
+    this._dlBusy = true;
+    this.setState({ dl: true });
+    try {
+      const ITAL = s => 'italic 400 ' + s + 'px "EB Garamond", Georgia, serif';
+      const CINZ = s => '600 ' + s + 'px "Cinzel", Georgia, serif';
+      if (document.fonts && document.fonts.load) {
+        try { await Promise.all([document.fonts.load(ITAL(16)), document.fonts.load(CINZ(16))]); } catch (e) {}
+      }
+      const S = 2, M = 52, W = VB_W + M * 2, H = VB_H + M * 2;
+      const cv = document.createElement('canvas');
+      cv.width = W * S; cv.height = H * S;
+      const x = cv.getContext('2d');
+      x.scale(S, S);
+      x.fillStyle = '#1a1410';
+      x.fillRect(0, 0, W, H);
+      x.translate(M, M);
+      const ls = v => { try { x.letterSpacing = v; } catch (e) {} };
+      const fit = (mk, t, maxW, base) => {
+        let s = base;
+        while (s > 8) { x.font = mk(s); if (x.measureText(t).width <= maxW) break; s -= 0.5; }
+        return s;
+      };
+
+      LAYERS.forEach(l => {
+        const r = frameRect(l.level);
+        x.beginPath();
+        if (x.roundRect) x.roundRect(r.x, r.y, r.w, r.h, 6); else x.rect(r.x, r.y, r.w, r.h);
+        x.fillStyle = l.dFill; x.fill();
+        x.strokeStyle = l.dStroke; x.lineWidth = 1.75; x.stroke();
+      });
+
+      const BAND = INSET, IP = 18;
+      x.textBaseline = 'middle';
+      DIAGRAM_LABELS.forEach((d, i) => {
+        const r = frameRect(i), x0 = r.x + IP, x1 = r.x + r.w - IP, avail = x1 - x0 - 32;
+        x.fillStyle = d.color;
+        ls('0px'); x.font = ITAL(16);
+        const wl = x.measureText(d.topL).width, wr = x.measureText(d.topR).width;
+        const k = wl + wr > avail ? avail / (wl + wr) : 1;
+        x.textAlign = 'left'; x.font = ITAL(fit(ITAL, d.topL, wl * k, 16)); x.fillText(d.topL, x0, r.y + BAND / 2);
+        x.textAlign = 'right'; x.font = ITAL(fit(ITAL, d.topR, wr * k, 16)); x.fillText(d.topR, x1, r.y + BAND / 2);
+
+        const by = r.y + r.h - BAND / 2;
+        ls('.06em'); x.font = CINZ(15);
+        const lvW = x.measureText(d.level).width;
+        x.textAlign = 'left'; x.fillText(d.level, x0, by);
+        ls('0px');
+        x.textAlign = 'right'; x.font = ITAL(fit(ITAL, d.botR, x1 - x0 - lvW - 36, 16)); x.fillText(d.botR, x1, by);
+
+        ls('.04em'); x.textAlign = 'center'; x.font = CINZ(21);
+        x.fillText(d.tag, r.x + BAND / 2, r.y + r.h / 2);
+        ls('0px');
+      });
+
+      const core = frameRect(LAYERS.length - 1);
+      x.fillStyle = '#2a1505'; x.textAlign = 'center';
+      x.font = ITAL(fit(ITAL, CORE_LABEL, core.w - 80, 24));
+      x.fillText(CORE_LABEL, core.x + core.w / 2, core.y + core.h / 2);
+
+      const outer = frameRect(0);
+      x.save();
+      x.translate(outer.x + outer.w - BAND / 2, outer.y + outer.h / 2);
+      x.rotate(Math.PI / 2);
+      ls('.34em'); x.textAlign = 'center'; x.fillStyle = '#dcefd0'; x.font = CINZ(19);
+      x.fillText('Anupriy Kanti', 0, 0);
+      ls('0px');
+      x.restore();
+
+      const blob = await new Promise(res => cv.toBlob(res, 'image/png'));
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'four-narrative-layers-anupriy-kanti.png';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+    } catch (e) {}
+    this._dlBusy = false;
+    this.setState({ dl: false });
+  }
+
+  select(id) { this.setState(s => ({ selected: s.selected === id ? null : id })); }
+
+  renderVals() {
+    const st = this.state;
+    const pace = this.props.pace ?? 95;
+    const outerDim = this.props.outerLayerDim ?? 0.42;
+    const ph = decodeSlot(st.slot);
+    const A = ph.phase === 'A', B = ph.phase === 'B', C = ph.phase === 'C';
+    const heroIdx = A ? ph.i : A_COUNT - 1;
+    const isCta = A && ph.i === A_COUNT - 1;
+    const step = SUB_STEPS[B ? ph.i : SUB_STEPS.length - 1];
+    const li = B ? step.layerIdx : LAYERS.length - 1;
+    const vl = VIEWER_LAYERS[li];
+    const refState = decodeRef(st.refSlot);
+    const refPhase = REF_PHASES[refState.p];
+
+    // Phase C sub-states. i=0 diagram; i=1 line 1 over the fills; i=2 labels gone;
+    // i=3 fills drained to bare outlines; i>=4 lines 2-6 dissolving the frames.
+    const cFills = C && ph.i <= 2;
+    const cLabels = C && ph.i <= 1;
+    const cDiagram = cFills;
+    const cDrain = C && ph.i === 3;
+    const cLine = C ? (ph.i === 0 ? -1 : Math.max(0, ph.i - 3)) : -1;
+    const sel = C && ph.i === 0 ? st.selected : null;
+
+    const ops = this._ops || [1, 0, 0, 0];
+    const panels = {};
+    ['stage', 'reference', 'sources', 'about'].forEach((id, i) => {
+      const o = ops[i] || 0;
+      panels['panelOp' + (i + 1)] = o;
+      panels['panelVis' + (i + 1)] = o <= 0.002 ? 'hidden' : 'visible';
+      panels['panelEv' + (i + 1)] = st.section === id ? 'auto' : 'none';
+      panels['panelAria' + (i + 1)] = o <= 0.002 ? 'true' : 'false';
+    });
+
+    const stageRects = LAYERS.map((l, i) => {
+      const r = frameRect(l.level);
+      const perim = 2 * (r.w + r.h);
+      const isCore = l.id === 'Core';
+      let stroke = l.stroke, sw = 1.5, opacity = 1, fill = 'none', fillOp = 0;
+      if (A) {
+        if (isCore) stroke = 'transparent';
+        opacity = st.ctaHover && !isCore ? 0.28 : 1;
+      } else if (B) {
+        const act = i === li;
+        sw = act ? 2.5 : 1.5;
+        opacity = act ? 1 : 0.4;
+      } else if (cDiagram) {
+        stroke = l.dStroke; fill = l.dFill; fillOp = 1;
+        sw = sel === l.id ? 3.5 : 1.75;
+        opacity = sel ? (sel === l.id ? 1 : 0.72) : 1;
+      } else if (cDrain || cLine <= 0) {
+        opacity = 1;
+      } else {
+        // the six lines: frames dissolve from the Core outwards; L4 survives, quiet
+        const hiddenFrom = Math.max(1, LAYERS.length - cLine);
+        if (i >= hiddenFrom) opacity = 0;
+        else if (i === 0) opacity = cLine >= 5 ? 0.4 : (cLine >= 4 ? 0.6 : 1);
+      }
+      return { x: r.x, y: r.y, w: r.w, h: r.h, stroke, sw, opacity, fill, fillOp,
+               dash: perim, offset: (A ? heroIdx >= i + 1 : true) ? 0 : perim };
+    });
+
+    const imgOp = (i) => A || C ? 0 : (i < li ? outerDim : (i === li ? 1 : 0));
+    const hit = {};
+    LAYERS.forEach((l, i) => {
+      const n = i + 1;
+      hit['imgOp' + n] = imgOp(i);
+      hit['c' + n] = (e) => { e.stopPropagation(); this.select(l.id); };
+      hit['k' + n] = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this.select(l.id); } };
+    });
+
+    const navDots = [
+      { href: '#stage', label: 'The Layers', id: 'stage' },
+      { href: '#reference', label: 'Reference', id: 'reference' },
+      { href: '#sources', label: 'Sources', id: 'sources' },
+      { href: '#about', label: 'The Author', id: 'about' },
+    ].map(d => ({
+      href: d.href, label: d.label, aria: 'Go to ' + d.label,
+      bg: st.section === d.id ? '#c9a85c' : '#6f6047',
+      scale: st.section === d.id ? 'scale(1.4)' : 'scale(1)',
+      labelOpacity: st.section === d.id ? 1 : 0,
+    }));
+
+    const lineVals = {};
+    for (let n = 1; n <= C_LINES; n++) {
+      const on = cLine === n - 1;
+      lineVals['fwOp' + n] = on ? 1 : 0;
+      lineVals['fwTrans' + n] = on ? HERO_IN : HERO_OUT;
+    }
+
+    return {
+      stageRef: this.stageRef,
+      stageHeight: (N_SLOTS * pace) + 'vh',
+      stageProgress: ((this._p || 0) * 100).toFixed(2) + '%',
+      navDots,
+
+      stageRects,
+      svgOpacity: A ? (st.ctaHover ? 1 : 0.45) : 1,
+      badgeOp: B ? 1 : 0,
+      labelOp: cLabels ? 1 : 0,
+      coreTextOp: C && ph.i === 0 ? 1 : 0,
+      line1Color: cFills ? '#2a1505' : '#e8dcc8',
+      hitEvents: C && ph.i === 0 ? 'auto' : 'none',
+      hitTab: C && ph.i === 0 ? 0 : -1,
+      hitHidden: C && ph.i === 0 ? 'false' : 'true',
+      ctaTab: isCta ? 0 : -1,
+      ctaHidden: isCta ? 'false' : 'true',
+      ...hit,
+
+      topAOp: A ? 1 : 0,
+      topBOp: B ? 1 : 0,
+      topCOp: C ? 1 : 0,
+      botAOp: A ? 1 : 0,
+      botBOp: B ? 1 : 0,
+      botCOp: C && ph.i === 0 ? 1 : 0,
+      botCEvents: C && ph.i === 0 ? 'auto' : 'none',
+      dlLabel: st.dl ? 'Preparing PNG…' : 'Download the framework',
+      downloadFramework: () => this.exportFramework(),
+
+      heroTrans1: A && ph.i === 0 ? HERO_IN : HERO_OUT,
+      heroTrans2: A && ph.i === 1 ? HERO_IN : HERO_OUT,
+      heroTrans3: A && ph.i === 2 ? HERO_IN : HERO_OUT,
+      heroTrans4: A && ph.i === 3 ? HERO_IN : HERO_OUT,
+      heroTrans5: A && ph.i === 4 ? HERO_IN : HERO_OUT,
+      heroTrans6: isCta ? HERO_IN : HERO_OUT,
+      heroOp1: A && ph.i === 0 ? 1 : 0,
+      heroOp2: A && ph.i === 1 ? 1 : 0,
+      heroOp3: A && ph.i === 2 ? 1 : 0,
+      heroOp4: A && ph.i === 3 ? 1 : 0,
+      heroOp5: A && ph.i === 4 ? 1 : 0,
+      heroOp6: isCta ? 1 : 0,
+      ctaEvents: isCta ? 'auto' : 'none',
+      ctaJump: (e) => { e.preventDefault(); this.scrollToSlot(A_COUNT); },
+      ctaEnter: () => this.setState({ ctaHover: true }),
+      ctaLeave: () => this.setState({ ctaHover: false }),
+      heroDisclaimer: HERO_DISCLAIMER,
+      heroDisclaimerOpacity: A && ph.i === 2 ? 1 : 0,
+
+      metaBadge: vl.id + (vl.textName ? ' · ' + vl.textName : '') + '  ·  ' + (li + 1) + ' / ' + VIEWER_LAYERS.length,
+      metaNarrator: vl.narrator ? vl.narrator + ' → ' + vl.audience : 'The Core Story',
+      metaContext: vl.context,
+      viewerIsQuote: step.type === 'quote',
+      viewerIsBody: step.type !== 'quote',
+      viewerSentence: step.content,
+      viewerCite: step.cite || '',
+      disclaimerOp: step.disclaimer ? 1 : 0,
+      viewerDisclaimer: step.disclaimer || '',
+      textPadBottom: step.disclaimer ? 'min(5.125rem,12.6vh)' : '0px',
+      sentenceAnim: st.slot % 2 === 0 ? 'fadeA' : 'fadeB',
+      ...lineVals,
+
+      refStageRef: this.refStageRef,
+      refHeight: (R_SLOTS * pace) + 'vh',
+      refAnim: refState.p % 2 === 0 ? 'fadeA' : 'fadeB',
+      refTitle: refPhase.title,
+      refSubtitle: refPhase.subtitle,
+      refCols: refPhase.cols,
+      refCells: refPhase.items.map(it => ({ term: it.term, gloss: it.gloss, anim: refState.p % 2 === 0 ? 'fadeA' : 'fadeB' })),
+      refTabs: REF_TABS.map((label, i) => ({ label, color: i === refPhase.tab ? '#c9a85c' : '#8f8069' })),
+      sourcesRef: this.sourcesRef,
+      aboutRef: this.aboutRef,
+      panelHeight: (pace * 1.2) + 'vh',
+      ...panels,
+      sources: SOURCES,
+      citeLabel: st.cited ? 'Copied ✓' : 'Copy citation',
+      copyCitation: () => {
+        if (navigator.clipboard) navigator.clipboard.writeText(CITATION);
+        this.setState({ cited: true });
+        setTimeout(() => this.setState({ cited: false }), 1800);
+      },
+      linkLabel: st.copied ? 'Link copied ✓' : 'Copy link to this page',
+      copyLink: () => {
+        if (navigator.clipboard) navigator.clipboard.writeText(location.href);
+        this.setState({ copied: true });
+        setTimeout(() => this.setState({ copied: false }), 1800);
+      },
+    };
+  }
+}
+</script>
+</body>
+</html>

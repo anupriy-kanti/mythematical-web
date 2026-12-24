@@ -1,7 +1,10 @@
 # mythematical-web
 
-The website of Mythematical (MYT), Anupriy Kanti's comparative mythology platform, served at https://mythematical.com by GitHub Pages.
+The website of Mythematical, Anupriy Kanti's comparative mythology platform, served at https://mythematical.com by GitHub Pages. Version 1.0 went live on 24 December 2026.
 
-Today it is a holding page ("Coming soon", 11 Dec 2026). It grows into the first public version of the site (mytweb v1).
+- `/`, `/why/`, `/how/`, `/works/`, `/labs/`: the pages
+- `/experiments/valmiki-16-questions/` and `/experiments/mahabharata-narrative-layers/`: two interactive experiments
 
-The text and images of this site are © Anupriy Kanti. All rights reserved.
+These are finished files, made by a script. The holding page that stood here before is kept under the tag `v0-holding`.
+
+The text and images of this site are © Anupriy Kanti. All rights reserved. Quotations, fonts and third-party code keep their own licences.
