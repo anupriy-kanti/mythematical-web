@@ -136,6 +136,8 @@ dt{font:500 var(--small)/1.4 var(--label);color:var(--red);margin-bottom:.3rem;p
 
 .nb{white-space:nowrap}.lb,.qn,h4,.hint,.out{text-wrap:balance}
 
+.g57,.pg .g57,.moves>div,.labs .in{align-items:first baseline}.intro{grid-column:1/-1}.intro+div{margin-top:-.5rem}.intro p{max-width:none}
+
 
 .in,.labs .in{z-index:2}.hero .write-wm,.hero p{position:relative;z-index:2}
 .hero{--wm:min(760px,76vw,80svh)}.hero .write-wm{width:var(--wm);margin-bottom:calc(var(--wm)*.105 + 2rem)}.hero .pc{max-width:min(27em,calc(var(--wm)*.86))}
