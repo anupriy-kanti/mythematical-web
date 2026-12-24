@@ -1,7 +1,8 @@
 {
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let page=$('main');
-const lay=()=>{draw();dispatchEvent(new Event('laid'))},told=()=>dispatchEvent(new Event('tabbed'));
+const heroP=$('.hero .pc'),lines=()=>{if(!heroP)return;const r=document.createRange();r.selectNodeContents(heroP);const b=[...r.getClientRects()].filter(x=>x.width>1);if(b.length)$('.hero').style.setProperty('--lines',Math.ceil(Math.max(...b.map(x=>x.right))-Math.min(...b.map(x=>x.left)))+'px')};
+const lay=()=>{lines();draw();dispatchEvent(new Event('laid'))},told=()=>dispatchEvent(new Event('tabbed'));
 const tone=s=>{const c=getComputedStyle(s).backgroundColor;return c=='rgba(0, 0, 0, 0)'?getComputedStyle(document.body).backgroundColor:c};$$('.ch').forEach(s=>{const v=document.createElement('div');v.className='veil';v.setAttribute('aria-hidden','true');v.style.setProperty('--nb',tone(s));v.append(document.createElement('i'));s.append(v)});
 const bar=$('.bar'),nav=$$('.bar nav a');let cur='';
 const draw=()=>{const vh=innerHeight; const all=$$('.ch',page),hero=$('.hero',page);bar.classList.toggle('on',!hero||hero.getBoundingClientRect().bottom<60);const under=all.filter(s=>s.getBoundingClientRect().top<=33).pop()||all[0];bar.style.color=under.matches('.dk')?'#fff':'var(--red)';
