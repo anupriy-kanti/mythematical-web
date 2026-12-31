@@ -110,14 +110,23 @@ const twig=(host,pad,color,strokes,{on,time=1200,link,end}={})=>{const r=host.ge
  const step=t=>{const d=(t-last)/time;last=t;k=goal>k?Math.min(goal,k+d):Math.max(goal,k-d*1.6);show(link?k:ease(k));if(k!=goal)raf=requestAnimationFrame(step);else{raf=0;if(k==1&&end)end()}};
  const t={wake(){const v=link?link():on()?1:0;if(v==goal)return;goal=v;if(still||snap){k=v;show(k);if(k==1&&end)end();return}if(link){k=v;show(k);return}if(!raf){last=performance.now();raf=requestAnimationFrame(step)}},stop(){cancelAnimationFrame(raf)}};twigs.push(t);return t};
 const reach=y=>()=>pts[done]&&done>0&&pts[done][1]>=y-2;
-const grow=()=>{const pg=page(),rows=$$('.r',pg);
+
+
+const play=rows=>{const sec=rows[0].closest('.ch'),next=sec.nextElementSibling;let i=0,since=0;
+ const gone=()=>next&&next.getBoundingClientRect().top<innerHeight*.6,wake=()=>twigs.forEach(t=>t.wake());
+ const step=()=>{if(i>=rows.length)return;const r=rows[i],b=r.getBoundingClientRect(),now=performance.now(),fast=gone()||b.bottom<0;
+  if(b.top<innerHeight*.88){since=since||now;if(fast||near(r._cy-2)()||now-since>700){since=0;i++;r.classList.add('turn');wake();const t0=performance.now(),q=()=>{const d=performance.now()-t0,h=gone();if(d>(h?250:2200))r.classList.add('said');if(d>(h?450:4100))return step();setTimeout(q,80)};q();return}}
+  setTimeout(step,100)};
+ const io=new IntersectionObserver(x=>{if(x.some(y=>y.isIntersecting)){io.disconnect();step()}},{threshold:.05});io.observe(sec)};
+const near=y=>()=>{const q=pts[Math.min(pts.length-1,done+Math.round(T*3.5))];return done>0&&q&&q[1]>=y-2};   // for the three threads: the tip of the line counts, so a drawing comes with its words
+const grow=()=>{const pg=page(),rows=$$('.r',pg);if(!still&&rows.length&&!rows[0].classList.contains('seq')){rows.forEach(r=>r.classList.add('seq'));setTimeout(()=>play(rows))}
  rows.forEach((r,n)=>{const v=$('.pen',r),b=rect(v);if(!b.w)return;const w=b.w,h=b.h,y=h/2,t=BW(),red='#8f3230',F=peel(b.cy).map(p=>[p[0]-b.l,p[1]-b.t]),f0=curve(F).length,x0=F[F.length-1][0];let S;
   if(n==0){const x1=w*.60,m=wide?8:5,ticks=[];for(let i=1;i<=m;i++){const x=x1*i/m;ticks.push({p:[[x,y-t*.2],[x,y-t*(i%4==0?3:1.9)]],w:t*.62,at:f0+(x-x0)*1.01,u:i*170})}const dots=[.70,.79,.87,.94].map((f,i)=>({dot:[w*f,y],r:t*(.40-.06*i),at:f0+x1-x0+14+i*13}));S=[{p:[...F,[x1*.4,y+1],[x1*.7,y-1],[x1,y]],w:t,fork:1},...ticks,...dots]}
   if(n==1){const R=h*.40,cx=wide?w*.94-R*1.06:w*.56,N=wide?2.15:1.75,P=[...F,...(wide?[.3,.62].map((f,i)=>[x0+(cx-R*1.35-x0)*f,y+[2,5][i]]):[]),...(cx-R*1.35>x0+8?[[cx-R*1.35,y+R*.30]]:[]),[cx-R*.62,y+R*.86]];for(let a=100;a>=100-360*N;a-=18){const f=(100-a)/(360*N),q=R*(1-f*.70);P.push([cx+q*1.06*Math.cos(rad(a)),y+q*Math.sin(rad(a))])}S=[{p:P,w:t,fork:1,taper:.5}]}
   if(n==2){const P=[...F],m=wide?64:36,N=wide?3.4:2.3,a=Math.max(x0+4,2);for(let i=1;i<=m;i++){const k=i/m;P.push([a+(w-t-a)*k,y-Math.sin(Math.pow(k,1.45)*N*2*Math.PI)*h*(.02+.40*k*k)])}S=[{p:P,w:t,fork:1,taper:.45}]}
-  twig(v,b.l-X+T*2,red,S,{on:reach(b.cy-2),time:[1600,1600,1400][n],end:()=>r.classList.add('said')});if(!still&&!r.classList.contains('said')&&!r.classList.contains('wait')){r.classList.add('wait');const io=new IntersectionObserver(x=>{if(x.some(y=>y.isIntersecting)){io.disconnect();setTimeout(()=>r.classList.add('said'),1700+n*250)}},{threshold:.6});io.observe(r)}/* the ending comes when its stroke is drawn, and never later than about two seconds after the row is on screen */});
+  twig(v,b.l-X+T*2,red,S,{on:()=>near(b.cy-2)()&&(!r.classList.contains('seq')||r.classList.contains('turn')),time:[1600,1600,1400][n]});r._cy=b.cy});
 
- const nd=nodes();if(nd){const{s:st,k,o}=nd,sec=st.closest('.ch'),tone=sec.matches('.dk')?mix(getComputedStyle(sec).backgroundColor,.62):'#8f3230',F=peel(nd.y).map(p=>[p[0]-o.l,p[1]-o.t]),cx=k.map(r=>r.cx-o.l),cy=k.map(r=>r.cy-o.t);let P;if(wide){const a=F[F.length-1][0],e=o.w+4;P=[...F];for(let i=1;i<=12;i++){const x=a+(e-a)*i/12;P.push([x,cy[0]+Math.sin(x*.0052)*2])}}else{P=[...F.slice(0,3),[cx[0]-3,cy[0]],[cx[0],cy[0]+4]];for(let i=1;i<=6;i++)P.push([cx[0]+(i%2?1:-1)*(i%6?1.2:0),cy[0]+(cy[2]-cy[0])*i/6])}twig(st,o.l-X+T*2,tone,[{p:P,w:BW(),fork:1,taper:wide?.45:0}],{on:reach(nd.y-2),time:wide?1700:1300})}
+ const nd=nodes();if(nd){const{s:st,k,o}=nd,sec=st.closest('.ch'),tone=sec.matches('.dk')?mix(getComputedStyle(sec).backgroundColor,.62):'#8f3230',F=peel(nd.y).map(p=>[p[0]-o.l,p[1]-o.t]),cx=k.map(r=>r.cx-o.l),cy=k.map(r=>r.cy-o.t);let P;if(wide){const a=F[F.length-1][0],e=cx[2];P=[...F];for(let i=1;i<=12;i++){const x=a+(e-a)*i/12;P.push([x,cy[0]+Math.sin(x*.0052)*2])}}else{P=[...F.slice(0,3),[cx[0]-3,cy[0]],[cx[0],cy[0]+4]];for(let i=1;i<=6;i++)P.push([cx[0]+(i%2?1:-1)*(i%6?1.2:0),cy[0]+(cy[2]-cy[0])*i/6])}twig(st,o.l-X+T*2,tone,[{p:P,w:BW(),fork:1,taper:0}],{on:reach(nd.y-2),time:wide?1700:1300})}
  for(const r of tabRows())outline(r)};
 
 const outline=r=>{const pad=T*2,yt=(r.t+r.y)/2,sw=15,sd=T*3.6,x0=X-pad,y0=r.t-pad,w=Math.min(r.r+pad,W)-x0,h=r.y-r.t+2*pad,c=document.createElement('canvas');c.width=w*dpr;c.height=h*dpr;c.style.cssText=`position:absolute;left:${x0}px;top:${y0}px;width:${w}px;height:${h}px`;box.append(c);const g=c.getContext('2d');g.imageSmoothingQuality='high';const im=ink('#8f3230'),th=BW(),R=11,n=r.b.length,H=r.y-r.t,xv=X+sw+3;
