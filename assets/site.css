@@ -143,6 +143,10 @@ dt{font:500 var(--small)/1.4 var(--label);color:var(--red);margin-bottom:.3rem;p
 @media(max-width:900px){.air{padding-block:5rem}.air.pg,[data-page] .air.pg{padding:calc(var(--bar) + 1rem) var(--edge) 6rem}.air .up{margin:0 auto 4.2rem}.col .line{font-size:var(--text)}.stack{gap:4.2rem}}
 
 
+.say{margin:1rem 0 0;padding:0;font:italic 400 var(--text)/1.5 var(--read);color:var(--ink);max-width:27em;text-wrap:pretty}
+@media(min-width:901px){.feat .cols>div:not(:first-child){align-items:stretch}.feat .cols>div:not(:first-child) .ph{aspect-ratio:auto;height:100%}.feat .cols>div:not(:first-child) .ph img{object-position:center}.tp>div>.tl{align-self:center}}
+
+
 .in,.labs .in{z-index:2}.hero .write-wm,.hero p{position:relative;z-index:2}
 .hero{--wm:min(760px,76vw,80svh)}.hero .write-wm{width:var(--wm);margin-bottom:calc(var(--wm)*.105 + 2rem)}.hero .pc{max-width:min(27em,calc(var(--wm)*.86))}
 
