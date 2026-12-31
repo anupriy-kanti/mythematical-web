@@ -147,6 +147,10 @@ dt{font:500 var(--small)/1.4 var(--label);color:var(--red);margin-bottom:.3rem;p
 @media(min-width:901px){.feat .cols>div:not(:first-child){align-items:stretch}.feat .cols>div:not(:first-child) .ph{aspect-ratio:auto;height:100%}.feat .cols>div:not(:first-child) .ph img{object-position:center}.tp>div>.tl{align-self:center}}
 
 
+.ln b{font-weight:inherit}
+@media(min-width:1181px){.ln b{font-weight:700}.ln>*{display:block}.tp .tl .ln{max-width:none}.tp>div{column-gap:calc(var(--gut)*.6)}.tp dl{border-left:1px solid var(--line);padding-left:calc(var(--gut)*.6)}}
+
+
 .in,.labs .in{z-index:2}.hero .write-wm,.hero p{position:relative;z-index:2}
 .hero{--wm:min(760px,76vw,80svh)}.hero .write-wm{width:var(--wm);margin-bottom:calc(var(--wm)*.105 + 2rem)}.hero .pc{max-width:min(27em,calc(var(--wm)*.86))}
 
